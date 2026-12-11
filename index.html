@@ -522,7 +522,7 @@ window.addEventListener('pageshow', e => { if (e.persisted) pageTransit.classLis
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
+        navigator.serviceWorker.register('/Routerrr/sw.js')
             .then(reg => console.log('SW Suksés didaptarkeun', reg.scope))
             .catch(err => console.log('SW Gagal:', err));
     });
