@@ -3,7 +3,7 @@
   "short_name": "Iyann RnB",
   "description": "Aplikasi manajemen penarikan perangkat, cek redaman, dan setting router.",
   "start_url": "/Routerrr/index.html",
-  "scope": "/Router/",
+  "scope": "/Routerrr/",
   "display": "standalone",
   "background_color": "#0A0A0F",
   "theme_color": "#0A0A0F",
