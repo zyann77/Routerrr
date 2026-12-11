@@ -1,40 +1,36 @@
-const CACHE_NAME = 'iyann-rnb-v6';
+const CACHE_NAME = 'iyann-rnb-v7';
 const urlsToCache = [
-  '/Routerrr/index.html',
-  '/Routerrr/config.js',
-  '/Routerrr/manifest.json'
+  './',
+  './index.html',
+  './config.js',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(urlsToCache);
-      })
+      .then((cache) => cache.addAll(urlsToCache))
       .catch((err) => console.log('Aya file nu gagal di-cache:', err))
   );
-  // Paksa aktivasi service worker anyar
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
+    caches.keys().then((cacheNames) =>
+      Promise.all(
         cacheNames.map((cacheName) => {
           if (cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
         })
-      );
-    })
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    fetch(event.request).catch(() => {
-      return caches.match(event.request);
-    })
+    fetch(event.request).catch(() => caches.match(event.request))
   );
 });
