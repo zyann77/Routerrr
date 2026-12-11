@@ -1,9 +1,9 @@
 const CACHE_NAME = 'iyann-rnb-v7';
 const urlsToCache = [
   './',
-  './index.html',
-  './config.js',
-  './manifest.json'
+  '/Routerrr/index.html',
+  '/Routerrr/config.js',
+  '/Routerrr/manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
