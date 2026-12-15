@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="google" content="notranslate">
@@ -42,6 +43,13 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .theme:active{transform:scale(.9)}
 .theme svg{width:19px;height:19px;grid-area:1/1;transition:opacity .3s,transform .5s var(--spring)}
 :root[data-theme=dark] .i-moon,:root[data-theme=light] .i-sun{opacity:0;transform:rotate(70deg)}
+
+/* Tombol download APK di layar depan */
+.apk-dl{position:fixed;z-index:300;top:calc(env(safe-area-inset-top,0px) + 14px);right:68px;height:44px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;background:var(--s1);border:1px solid var(--line);color:var(--ac);font-size:12px;font-weight:700;letter-spacing:.03em;text-decoration:none;box-shadow:var(--sh);transition:transform .3s var(--spring),border-color .25s}
+.apk-dl:hover{border-color:var(--ac)}
+.apk-dl:active{transform:scale(.92)}
+.apk-dl svg{width:17px;height:17px;stroke-width:2}
+.lock.unlocked ~ .apk-dl{opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 
 /* Layar kunci */
 .lock{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 22px) 24px calc(env(safe-area-inset-bottom,0px) + 48px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -182,39 +190,45 @@ a.stat:active{transform:scale(.97)}
 </svg>
 <div class="transit" id="pageTransit"></div>
 
-<button class="theme" id="themeBtn" aria-label="Ganti tema terang atau gelap">
-  <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-  <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-</button>
-
 <div class="lock" id="lockScreen">
   <div class="ltop"><b id="lsClock">00:00</b><span id="lsDate">Nuju ngamuat...</span></div>
   <div class="word"><h1>RnB</h1><p></p></div>
   <div class="track" id="track">
     <div class="fill" id="fill"></div>
     <span id="trackTxt">Geser pikeun muka</span>
-    <button class="knob" id="knob" aria-label="Geser ke kanan atau tekan Enter untuk masuk"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button type="button" class="knob" id="knob" aria-label="Geser ke kanan atau tekan Enter untuk masuk"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
 </div>
+
+<!-- Logo & tombol download APK di layar depan -->
+<a href="rnb-network.apk" download="RnB-Network.apk" class="apk-dl" aria-label="Download file APK">
+  <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8v6m0 0-2.5-2.5M12 14l2.5-2.5"/><path d="M9 18h6"/></svg>
+  <span>APK</span>
+</a>
+
+<button type="button" class="theme" id="themeBtn" aria-label="Ganti tema terang atau gelap">
+  <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
 
 <div class="login" id="loginScreen">
   <div class="lbox">
     <h1>Aksés Sistem</h1>
     <p>Pilih Peran Anjeun</p>
     <div id="roleSelector" class="roles">
-      <button class="row" onclick="masukTeknisi()">
+      <button type="button" class="row" onclick="masukTeknisi()">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <span><b>Téknisi</b><small>Tanpa sandi</small></span>
         <svg class="go" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
       </button>
-      <button class="row" onclick="tampilkanFormAdmin()">
+      <button type="button" class="row" onclick="tampilkanFormAdmin()">
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
         <span><b>Admin</b><small>Nganggo sandi</small></span>
         <svg class="go" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
       </button>
     </div>
     <div id="adminForm" class="aform">
-      <button class="back" onclick="kembaliKePilihan()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Wangsul</button>
+      <button type="button" class="back" onclick="kembaliKePilihan()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Wangsul</button>
       <div id="errorMsg" class="err"></div>
       <form id="loginForm">
         <div class="field"><label for="username">Nami Pamaké</label><input type="text" id="username" class="inp" placeholder="ID Aksés" autocomplete="username" required></div>
@@ -229,7 +243,7 @@ a.stat:active{transform:scale(.97)}
   <div class="shell">
     <div class="top">
       <div class="logo">RnB</div>
-      <button class="logout" onclick="prosesLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Kaluar</button>
+      <button type="button" class="logout" onclick="prosesLogout()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Kaluar</button>
     </div>
     <div class="main">
       <div class="col">
@@ -237,7 +251,7 @@ a.stat:active{transform:scale(.97)}
           <div class="hh">
             <div class="wt">RnB Network Subang</div>
             <div class="hr">
-              <button class="pill note-btn" data-gate data-title="Aksés Note" data-desc="Lebetkeun sandi pikeun muka Note." data-href="note.html"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Note</button>
+              <button type="button" class="pill note-btn" data-gate data-title="Aksés Note" data-desc="Lebetkeun sandi pikeun muka Note." data-href="note.html"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Note</button>
               <div class="pill online"><span class="dot"></span>Online</div>
             </div>
           </div>
@@ -321,12 +335,20 @@ a.stat:active{transform:scale(.97)}
 <div id="toast" class="toast"></div>
 
 <script>
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
 const pageTransit = $('pageTransit');
 function showToast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
 function goTo(href) { pageTransit.classList.add('active'); setTimeout(() => window.location.href = href, 400); }
 document.querySelectorAll('.rise').forEach((el, i) => el.style.setProperty('--i', i));
+
+let supabaseClient = null;
+try {
+    if (typeof supabase !== 'undefined' && typeof SUPABASE_URL !== 'undefined' && typeof SUPABASE_ANON_KEY !== 'undefined') {
+        supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+} catch (err) {
+    console.error('Gagal inisialisasi Supabase:', err);
+}
 
 /* Tema terang / gelap */
 $('themeBtn').addEventListener('click', () => {
@@ -427,6 +449,7 @@ function isBulanIni(tglInput, now) {
 
 async function kalkulasiTotalPelanggan() {
     try {
+        if (!supabaseClient) { animateCounters(); return; }
         const { data: psbSemua } = await supabaseClient.from('psb').select('*').order('tanggal_pasang', { ascending: false });
         const countPSB = psbSemua ? psbSemua.length : 0;
         let { data: tarikanData } = await supabaseClient.from('penarikan_perangkat').select('*');
@@ -479,11 +502,15 @@ $('loginForm').addEventListener('submit', async (e) => {
     const username = $('username').value, password = $('password').value, errorMsg = $('errorMsg'), btn = e.target.querySelector('.btn');
     errorMsg.style.display = 'none'; btn.textContent = 'Verifikasi...'; btn.style.opacity = '0.7';
 
-    if (username === 'admin' && password === 'admin') {
-        const user = { id: 'admin-001', username: 'admin', nama: 'Administrator', role: 'admin' };
+    const adminUser = typeof ADMIN_USERNAME !== 'undefined' ? ADMIN_USERNAME : 'admin';
+    const adminPass = typeof ADMIN_PASSWORD !== 'undefined' ? ADMIN_PASSWORD : 'admin';
+
+    if (username === adminUser && password === adminPass) {
+        const user = { id: 'admin-001', username: adminUser, nama: 'Administrator', role: 'admin' };
         localStorage.setItem('userLoggedIn', JSON.stringify(user)); setupLauncherLinks(user); showHome(); return;
     }
     try {
+        if (!supabaseClient) throw new Error('Koneksi database teu sayogi.');
         const { data: user, error } = await supabaseClient.from('profiles').select('*').eq('username', username).eq('role', 'admin').single();
         if (error || !user) throw new Error('Aksés ditolak!');
         if (user.password_hash !== password) throw new Error('Sandi lepat!');
